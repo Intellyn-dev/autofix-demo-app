@@ -37,7 +37,7 @@ def get_user(user_id: int):
     """
     try:
         # ← THIS IS THE BUG: should be lib.fetch_user(user_id)
-        user = lib.get_user_by_id(user_id)
+        user = lib.fetch_user(user_id)
         if user is None:
             raise HTTPException(status_code=404, detail="User not found")
         return {"id": user.id, "name": user.name, "email": user.email}
